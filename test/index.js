@@ -13,6 +13,8 @@
 
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
 import test from 'node:test'
 import {fileURLToPath} from 'node:url'
 import {remark} from 'remark'
@@ -25,6 +27,34 @@ test('remark-usage', async function (t) {
       ['default']
     )
   })
+})
+
+test('should resolve the TypeScript preset from the plugin, not `cwd`', async function () {
+  // Copy a fixture outside the repo, where `@babel/preset-typescript` is not
+  // resolvable from `cwd` (like a pnpm consumer).
+  const fixtureUrl = new URL('fixtures/normal-typescript/', import.meta.url)
+  const directory = await fs.mkdtemp(
+    path.join(os.tmpdir(), 'remark-usage-preset-')
+  )
+
+  try {
+    await fs.cp(fileURLToPath(fixtureUrl), directory, {recursive: true})
+
+    const file = await remark()
+      .use(remarkUsage)
+      .process({
+        cwd: directory,
+        path: 'readme.md',
+        value: await fs.readFile(path.join(directory, 'readme.md'))
+      })
+
+    assert.equal(
+      String(file),
+      String(await fs.readFile(path.join(directory, 'output.md')))
+    )
+  } finally {
+    await fs.rm(directory, {force: true, recursive: true})
+  }
 })
 
 test('fixtures', async function (t) {
