@@ -1,5 +1,5 @@
 {
-  "name": "remark-usage",
+  "name": "@stephansama/remark-usage",
   "version": "11.0.1",
   "description": "remark plugin to add a usage example to your readme",
   "license": "MIT",
@@ -35,6 +35,7 @@
   ],
   "dependencies": {
     "@babel/core": "^7.0.0",
+    "@babel/preset-typescript": "^7.0.0",
     "@types/mdast": "^4.0.0",
     "import-meta-resolve": "^4.0.0",
     "mdast-util-from-markdown": "^2.0.0",
@@ -91,6 +92,9 @@
     "detail": true,
     "ignoreCatch": true,
     "strict": true
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "xo": {
     "ignores": [

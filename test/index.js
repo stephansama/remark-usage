@@ -1,5 +1,5 @@
 /**
- * @typedef {import('remark-usage').Options} Options
+ * @typedef {import('@stephansama/remark-usage').Options} Options
  */
 
 /**
@@ -16,13 +16,14 @@ import fs from 'node:fs/promises'
 import test from 'node:test'
 import {fileURLToPath} from 'node:url'
 import {remark} from 'remark'
-import remarkUsage from 'remark-usage'
+import remarkUsage from '@stephansama/remark-usage'
 
 test('remark-usage', async function (t) {
   await t.test('should expose the public api', async function () {
-    assert.deepEqual(Object.keys(await import('remark-usage')).sort(), [
-      'default'
-    ])
+    assert.deepEqual(
+      Object.keys(await import('@stephansama/remark-usage')).sort(),
+      ['default']
+    )
   })
 })
 
