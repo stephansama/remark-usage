@@ -1,6 +1,6 @@
 {
   "name": "@stephansama/remark-usage",
-  "version": "11.0.1",
+  "version": "11.0.2",
   "description": "remark plugin to add a usage example to your readme",
   "license": "MIT",
   "keywords": [

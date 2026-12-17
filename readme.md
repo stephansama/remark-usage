@@ -78,7 +78,7 @@ console.log('txt', pi)
 
 ```javascript
 import {remark} from 'remark'
-import remarkUsage from 'remark-usage'
+import remarkUsage from '@stephansama/remark-usage'
 import {read} from 'to-vfile'
 
 const file = await read({path: 'readme.md', cwd: 'example'})
